@@ -234,7 +234,7 @@ def mlst_results(df):
 
     # mlst_matching_pubmlst_scheme
     # mlst_st
-    df['mlst'] = df['mlst_matching_pubmlst_scheme'] + ':' + df['mlst_st'].astype('str')
+    df['mlst'] = df['mlst_scheme'] + ':' + df['mlst_st'].astype('str')
 
     return df
 
@@ -456,7 +456,7 @@ def main():
     if 'seqsero2_predicted_serotype' in df.columns and 'seqsero2_predicted_antigenic_profile' in df.columns:
         df = seqsero2_results(df)
 
-    if 'mlst_matching_pubmlst_scheme' in df.columns and 'mlst_st' in df.columns:
+    if 'mlst_scheme' in df.columns and 'mlst_st' in df.columns:
         df = mlst_results(df)
 
     if 'serotypefinder_Serotype_O' in df.columns and 'serotypefinder_Serotype_H' in df.columns:
